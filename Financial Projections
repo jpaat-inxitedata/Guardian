@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guardian Healthshare Technologies — Gain Share Financial Model</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg2: #f5f5f3;
+    --bg3: #efefec;
+    --text: #1a1a18;
+    --text2: #6b6b67;
+    --text3: #9b9b96;
+    --border: rgba(0,0,0,0.12);
+    --border2: rgba(0,0,0,0.22);
+    --green: #1D9E75;
+    --blue: #378ADD;
+    --amber: #BA7517;
+    --coral: #D85A30;
+    --purple: #7F77DD;
+    --gray: #888780;
+    --radius: 8px;
+    --radius-lg: 12px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1a;
+      --bg2: #252523;
+      --bg3: #2e2e2b;
+      --text: #f0f0ec;
+      --text2: #a8a8a2;
+      --text3: #6e6e68;
+      --border: rgba(255,255,255,0.10);
+      --border2: rgba(255,255,255,0.20);
+    }
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg3);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .header {
+    margin-bottom: 2rem;
+  }
+
+  .header .logo-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+
+  .logo-badge {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 15px; letter-spacing: -.5px;
+  }
+
+  .header h1 { font-size: 20px; font-weight: 600; color: var(--text); }
+  .header .sub { font-size: 13px; color: var(--text2); margin-top: 2px; }
+
+  .raise-banner {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--bg2); border: 1.5px solid var(--green);
+    border-radius: var(--radius); padding: 6px 14px;
+    font-size: 13px; font-weight: 500; color: var(--green);
+    margin-top: 12px;
+  }
+
+  .tabs {
+    display: flex; gap: 6px; margin-bottom: 1.5rem; flex-wrap: wrap;
+  }
+
+  .tab {
+    padding: 6px 16px;
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius);
+    font-size: 13px; cursor: pointer;
+    background: var(--bg); color: var(--text2);
+    transition: background 0.15s;
+  }
+
+  .tab:hover { background: var(--bg2); }
+  .tab.active { background: var(--bg2); color: var(--text); font-weight: 500; border-color: var(--border2); }
+
+  .section-label {
+    font-size: 10px; font-weight: 600; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--text3); margin-bottom: .75rem;
+  }
+
+  .metrics {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px; margin-bottom: 1.5rem;
+  }
+
+  @media (max-width: 600px) {
+    .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .mc {
+    background: var(--bg2); border-radius: var(--radius);
+    padding: .85rem 1rem;
+  }
+  .mc.hi { border: 1.5px solid var(--green); }
+  .mc .lb { font-size: 11px; color: var(--text2); margin-bottom: 3px; }
+  .mc .vl { font-size: 20px; font-weight: 600; color: var(--text); }
+  .mc .sb { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+  .streams {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; margin-bottom: 1.5rem;
+  }
+
+  @media (max-width: 600px) { .streams { grid-template-columns: 1fr; } }
+
+  .stream {
+    padding: 1rem 1.1rem; border-radius: var(--radius);
+    border: 0.5px solid var(--border); background: var(--bg);
+  }
+  .stream .sh { font-size: 11px; color: var(--text2); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .05em; }
+  .stream .sv { font-size: 22px; font-weight: 600; margin-bottom: 3px; }
+  .stream .ss { font-size: 11px; color: var(--text3); line-height: 1.6; }
+
+  .card {
+    background: var(--bg); border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1.5rem;
+  }
+
+  .asmgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 600px) { .asmgrid { grid-template-columns: 1fr; } }
+
+  .ar { display: flex; align-items: center; gap: 10px; margin-bottom: .65rem; }
+  .ar label { font-size: 12px; color: var(--text2); flex: 1; min-width: 130px; }
+
+  .ar input[type=range] {
+    flex: 2; -webkit-appearance: none; appearance: none;
+    height: 4px; border-radius: 2px;
+    background: var(--border2); outline: none; cursor: pointer;
+  }
+  .ar input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 16px; height: 16px;
+    border-radius: 50%; background: var(--text); cursor: pointer;
+  }
+  .ar input[type=range]::-moz-range-thumb {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--text); cursor: pointer; border: none;
+  }
+
+  .av { font-size: 13px; font-weight: 500; color: var(--text); min-width: 64px; text-align: right; }
+
+  .be-row {
+    display: flex; align-items: center; justify-content: center;
+    gap: 1.5rem; padding: 1rem; background: var(--bg2);
+    border-radius: var(--radius); margin-bottom: 1.25rem; flex-wrap: wrap;
+  }
+  .be-item { text-align: center; }
+  .be-item .bl { font-size: 11px; color: var(--text3); margin-bottom: 2px; }
+  .be-item .bv { font-size: 18px; font-weight: 600; color: var(--text); }
+  .vdivider { width: 1px; height: 36px; background: var(--border2); }
+
+  .use-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1rem; }
+  @media (max-width: 600px) { .use-grid { grid-template-columns: 1fr; } }
+
+  .use-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: .75rem 1rem; background: var(--bg2); border-radius: var(--radius);
+  }
+  .use-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .use-lbl { flex: 1; font-size: 13px; color: var(--text2); }
+  .use-amt { font-size: 13px; font-weight: 500; color: var(--text); }
+  .use-pct { font-size: 11px; color: var(--text3); }
+
+  .use-note {
+    padding: .85rem 1rem; background: var(--bg2); border-radius: var(--radius);
+    font-size: 12px; color: var(--text2); line-height: 1.7;
+  }
+
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: .75rem; font-size: 12px; color: var(--text2); }
+  .leg-item { display: flex; align-items: center; gap: 5px; }
+  .leg-sq { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+  .note {
+    font-size: 11px; color: var(--text3); margin-top: .75rem; line-height: 1.7;
+  }
+
+  .phase-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+  @media (max-width: 600px) { .phase-grid { grid-template-columns: 1fr; } }
+  .phase { padding: .9rem 1rem; border-radius: var(--radius); border: 0.5px solid var(--border); background: var(--bg); }
+  .phase .ph-label { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 3px; }
+  .phase .ph-title { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+  .phase .ph-range { font-size: 11px; color: var(--text3); }
+  .phase .ph-alloc { font-size: 16px; font-weight: 600; margin-top: 5px; }
+  .phase .ph-desc { font-size: 11px; color: var(--text3); margin-top: 4px; line-height: 1.55; }
+
+  footer {
+    margin-top: 2.5rem; padding-top: 1.25rem;
+    border-top: 0.5px solid var(--border);
+    font-size: 11px; color: var(--text3); line-height: 1.7;
+  }
+
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="logo-row">
+      <div class="logo-badge">GHT</div>
+      <h1>Guardian Healthshare Technologies LLC</h1>
+    </div>
+    <div class="sub">Gain Share Revenue Model &amp; Financial Projections &nbsp;·&nbsp; Confidential — Business Launch Presentation</div>
+    <div class="raise-banner">&#10003;&nbsp; $15,000,000 Capital Raise — Confirmed</div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('model',this)">Revenue model</div>
+    <div class="tab" onclick="showTab('phases',this)">Deployment phases</div>
+    <div class="tab" onclick="showTab('use',this)">Use of funds</div>
+    <div class="tab" onclick="showTab('cf',this)">Cashflow &amp; break-even</div>
+  </div>
+
+  <!-- TAB: Revenue model -->
+  <div id="tab-model">
+    <p class="section-label">Gain share revenue streams</p>
+    <div class="streams">
+      <div class="stream" style="border-color: var(--green);">
+        <div class="sh">Stream 1 — FWAE savings</div>
+        <div class="sv" style="color:var(--green)" id="s1-rev">—</div>
+        <div class="ss">Fraud, waste, abuse &amp; error detection<br>Guardian share: <span id="s1-pct">25%</span> of verified savings</div>
+      </div>
+      <div class="stream" style="border-color: var(--blue);">
+        <div class="sh">Stream 2 — self-pay discounts</div>
+        <div class="sv" style="color:var(--blue)" id="s2-rev">—</div>
+        <div class="ss">Cash-price negotiation &amp; provider discounts<br>Guardian share: <span id="s2-pct">25%</span> of secured savings</div>
+      </div>
+    </div>
+
+    <p class="section-label">Key metrics</p>
+    <div class="metrics">
+      <div class="mc hi">
+        <div class="lb">Capital raise</div>
+        <div class="vl">$15.0M</div>
+        <div class="sb">Confirmed funding</div>
+      </div>
+      <div class="mc">
+        <div class="lb">Yr 1 total revenue</div>
+        <div class="vl" id="yr1-total">—</div>
+        <div class="sb">Both streams combined</div>
+      </div>
+      <div class="mc">
+        <div class="lb">Break-even month</div>
+        <div class="vl" id="be-mo">—</div>
+        <div class="sb">Monthly OpEx covered</div>
+      </div>
+      <div class="mc">
+        <div class="lb">Yr 3 annual revenue</div>
+        <div class="vl" id="yr3-total">—</div>
+        <div class="sb">At full member scale</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="section-label">Adjust assumptions</p>
+      <div class="asmgrid">
+        <div>
+          <div class="ar"><label>Seed members</label><input type="range" id="seed" min="1000" max="200000" step="1000" value="20000"><span class="av" id="seed-v">20,000</span></div>
+          <div class="ar"><label>Monthly member growth %</label><input type="range" id="growth" min="1" max="20" step="1" value="7"><span class="av" id="growth-v">7%</span></div>
+          <div class="ar"><label>Avg monthly spend / member ($)</label><input type="range" id="spend" min="100" max="1000" step="10" value="350"><span class="av" id="spend-v">$350</span></div>
+        </div>
+        <div>
+          <div class="ar"><label>FWAE detection rate %</label><input type="range" id="fwae" min="1" max="20" step="1" value="8"><span class="av" id="fwae-v">8%</span></div>
+          <div class="ar"><label>Self-pay discount rate %</label><input type="range" id="spdr" min="5" max="50" step="1" value="22"><span class="av" id="spdr-v">22%</span></div>
+          <div class="ar"><label>Guardian gain share %</label><input type="range" id="gshr" min="10" max="40" step="1" value="25"><span class="av" id="gshr-v">25%</span></div>
+          <div class="ar"><label>Monthly fixed OpEx ($K)</label><input type="range" id="opex" min="100" max="800" step="10" value="280"><span class="av" id="opex-v">$280K</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: Deployment phases -->
+  <div id="tab-phases" class="hidden">
+    <p class="section-label">$15M deployment across 36 months</p>
+    <div class="phase-grid">
+      <div class="phase" style="border-color: var(--green);">
+        <div class="ph-label">Phase 1</div>
+        <div class="ph-title">Foundation &amp; launch</div>
+        <div class="ph-range">Months 1 – 12</div>
+        <div class="ph-alloc" style="color:var(--green)">$5.5M</div>
+        <div class="ph-desc">Platform build · CHM go-live · core team hiring · EDI integration · compliance framework</div>
+      </div>
+      <div class="phase" style="border-color: var(--blue);">
+        <div class="ph-label">Phase 2</div>
+        <div class="ph-title">Scale &amp; expand</div>
+        <div class="ph-range">Months 13 – 24</div>
+        <div class="ph-alloc" style="color:var(--blue)">$6.0M</div>
+        <div class="ph-desc">New HCSM client onboarding · AI FWAE module deployment · lab network · accelerated sales ramp</div>
+      </div>
+      <div class="phase" style="border-color: var(--purple);">
+        <div class="ph-label">Phase 3</div>
+        <div class="ph-title">Profitability bridge</div>
+        <div class="ph-range">Months 25 – 36</div>
+        <div class="ph-alloc" style="color:var(--purple)">$3.5M</div>
+        <div class="ph-desc">Market expansion beyond healthshares · product extensions · working reserve · Series B preparation</div>
+      </div>
+    </div>
+    <div class="use-note">
+      Each phase has a defined capital budget and milestone set. Phase 1 capital is released upon execution of the CHM anchor agreement. Phase 2 triggers upon achieving break-even or a defined member threshold. Phase 3 reserve is held as a profitability bridge and optionality fund for accelerated expansion or Series B positioning.
+    </div>
+  </div>
+
+  <!-- TAB: Use of funds -->
+  <div id="tab-use" class="hidden">
+    <p class="section-label">Use of funds — $15.0M</p>
+    <div class="use-grid">
+      <div class="use-item"><div class="use-dot" style="background:var(--blue)"></div><div class="use-lbl">Technology &amp; platform development</div><div style="text-align:right"><div class="use-amt">$4.80M</div><div class="use-pct">32%</div></div></div>
+      <div class="use-item"><div class="use-dot" style="background:var(--green)"></div><div class="use-lbl">Sales &amp; business development</div><div style="text-align:right"><div class="use-amt">$3.00M</div><div class="use-pct">20%</div></div></div>
+      <div class="use-item"><div class="use-dot" style="background:var(--amber)"></div><div class="use-lbl">Operations &amp; client implementation</div><div style="text-align:right"><div class="use-amt">$2.40M</div><div class="use-pct">16%</div></div></div>
+      <div class="use-item"><div class="use-dot" style="background:var(--purple)"></div><div class="use-lbl">Data, AI &amp; analytics (FWAE engine)</div><div style="text-align:right"><div class="use-amt">$1.80M</div><div class="use-pct">12%</div></div></div>
+      <div class="use-item"><div class="use-dot" style="background:var(--coral)"></div><div class="use-lbl">Compliance, legal &amp; regulatory</div><div style="text-align:right"><div class="use-amt">$1.50M</div><div class="use-pct">10%</div></div></div>
+      <div class="use-item"><div class="use-dot" style="background:var(--gray)"></div><div class="use-lbl">Working capital &amp; reserves</div><div style="text-align:right"><div class="use-amt">$1.50M</div><div class="use-pct">10%</div></div></div>
+    </div>
+    <div class="use-note">
+      The largest allocation ($4.8M) covers the FWAE detection engine, EDI clearinghouse integration, provider self-pay discount portal, and real-time claims adjudication layer. The $1.8M AI/data budget funds the core gain-share intelligence that directly generates revenue — it is the product. The $1.5M working capital reserve ensures Guardian can bridge the verification-to-payment lag inherent in gain share arrangements and maintain operations through the break-even transition.
+    </div>
+  </div>
+
+  <!-- TAB: Cashflow & BE -->
+  <div id="tab-cf" class="hidden">
+    <p class="section-label">Break-even snapshot</p>
+    <div class="be-row" id="be-row"></div>
+
+    <p class="section-label">36-month cashflow projection</p>
+    <div class="legend">
+      <span class="leg-item"><span class="leg-sq" style="background:rgba(29,158,117,0.6)"></span>Monthly net (positive)</span>
+      <span class="leg-item"><span class="leg-sq" style="background:rgba(216,90,48,0.55)"></span>Monthly net (negative)</span>
+      <span class="leg-item"><span class="leg-sq" style="background:#378ADD"></span>Cumulative cash position</span>
+    </div>
+    <div style="position:relative;width:100%;height:340px">
+      <canvas id="cfChart" role="img" aria-label="36-month cashflow projection for Guardian Healthshare Technologies gain share model">Monthly and cumulative cashflow over 36 months based on gain share revenue streams.</canvas>
+    </div>
+    <p class="note" id="cf-note"></p>
+  </div>
+
+  <footer>
+    <strong>Guardian Healthshare Technologies LLC</strong> &nbsp;·&nbsp; Confidential — for authorized recipients only &nbsp;·&nbsp; This model contains forward-looking projections based on stated assumptions. Actual results may vary. Not for distribution without written authorization.<br>
+    Generated via Guardian Financial Model &nbsp;·&nbsp; Assumptions are adjustable on the Revenue Model tab.
+  </footer>
+
+</div>
+
+<script>
+let cfChart = null;
+const RAISE = 15e6;
+
+function fmt$(n) {
+  const s = n < 0 ? '-' : '';
+  const a = Math.abs(n);
+  if (a >= 1e6) return s + '$' + (a / 1e6).toFixed(1) + 'M';
+  if (a >= 1e3) return s + '$' + (a / 1e3).toFixed(0) + 'K';
+  return s + '$' + Math.round(a);
+}
+
+function getP() {
+  return {
+    seed: parseInt(document.getElementById('seed').value),
+    growth: parseInt(document.getElementById('growth').value) / 100,
+    spend: parseInt(document.getElementById('spend').value),
+    fwae: parseInt(document.getElementById('fwae').value) / 100,
+    spdr: parseInt(document.getElementById('spdr').value) / 100,
+    gshr: parseInt(document.getElementById('gshr').value) / 100,
+    opex: parseInt(document.getElementById('opex').value) * 1e3,
+  };
+}
+
+function monthRev(p, i) {
+  const members = p.seed * Math.pow(1 + p.growth, i);
+  const totalSpend = members * p.spend;
+  const fwaeRev = totalSpend * p.fwae * p.gshr;
+  const spRev = totalSpend * p.spdr * p.gshr;
+  return { fwaeRev, spRev, total: fwaeRev + spRev, members };
+}
+
+function findBE(p) {
+  for (let i = 0; i < 72; i++) { if (monthRev(p, i).total >= p.opex) return i + 1; }
+  return 72;
+}
+
+function calcSummary(p) {
+  let yr1 = 0, yr3Monthly = 0;
+  for (let i = 0; i < 36; i++) {
+    const r = monthRev(p, i).total;
+    if (i < 12) yr1 += r;
+    if (i === 35) yr3Monthly = r;
+  }
+  return { yr1, yr3ann: yr3Monthly * 12, beMonth: findBE(p) };
+}
+
+function renderModel(p, s) {
+  const r0 = monthRev(p, 0);
+  document.getElementById('s1-rev').textContent = fmt$(r0.fwaeRev) + '/mo seed';
+  document.getElementById('s2-rev').textContent = fmt$(r0.spRev) + '/mo seed';
+  document.getElementById('s1-pct').textContent = Math.round(p.gshr * 100) + '%';
+  document.getElementById('s2-pct').textContent = Math.round(p.gshr * 100) + '%';
+  document.getElementById('yr1-total').textContent = fmt$(s.yr1);
+  document.getElementById('be-mo').textContent = 'M' + s.beMonth;
+  document.getElementById('yr3-total').textContent = fmt$(s.yr3ann);
+}
+
+function renderBE(p, s) {
+  const runway = Math.ceil(RAISE / p.opex);
+  document.getElementById('be-row').innerHTML = `
+    <div class="be-item"><div class="bl">Break-even month</div><div class="bv" style="color:var(--green)">M${s.beMonth}</div></div>
+    <div class="vdivider"></div>
+    <div class="be-item"><div class="bl">Pure OpEx runway</div><div class="bv">${runway} mo</div></div>
+    <div class="vdivider"></div>
+    <div class="be-item"><div class="bl">Gain share split</div><div class="bv">${Math.round(p.gshr * 100)}% Guardian</div></div>
+    <div class="vdivider"></div>
+    <div class="be-item"><div class="bl">Yr 1 revenue</div><div class="bv">${fmt$(s.yr1)}</div></div>
+    <div class="vdivider"></div>
+    <div class="be-item"><div class="bl">Yr 3 run rate</div><div class="bv">${fmt$(s.yr3ann)}</div></div>
+  `;
+}
+
+function renderCF(p, s) {
+  const labels = [], monthly = [], cumulative = [];
+  let cum = RAISE;
+  for (let i = 0; i < 36; i++) {
+    labels.push('M' + (i + 1));
+    const rev = monthRev(p, i).total;
+    const net = rev - p.opex;
+    monthly.push(Math.round(net));
+    cum += net;
+    cumulative.push(Math.round(cum));
+  }
+  if (cfChart) { cfChart.destroy(); cfChart = null; }
+  cfChart = new Chart(document.getElementById('cfChart'), {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [
+        {
+          type: 'bar', label: 'Monthly net cashflow', data: monthly,
+          backgroundColor: monthly.map(v => v >= 0 ? 'rgba(29,158,117,0.6)' : 'rgba(216,90,48,0.55)'),
+          yAxisID: 'y1', order: 2
+        },
+        {
+          type: 'line', label: 'Cumulative cash position', data: cumulative,
+          borderColor: '#378ADD', borderWidth: 2.5, pointRadius: 0,
+          tension: 0.35, fill: false, yAxisID: 'y2', order: 1
+        },
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + fmt$(ctx.raw) } },
+      },
+      scales: {
+        x: { ticks: { font: { size: 10 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 12 }, grid: { display: false } },
+        y1: { position: 'left', title: { display: true, text: 'Monthly ($)', font: { size: 10 } }, ticks: { callback: v => fmt$(v), font: { size: 10 } }, grid: { color: 'rgba(128,128,128,0.08)' } },
+        y2: { position: 'right', title: { display: true, text: 'Cumulative ($)', font: { size: 10 } }, ticks: { callback: v => fmt$(v), font: { size: 10 } }, grid: { display: false } },
+      }
+    }
+  });
+  const runway = Math.ceil(RAISE / p.opex);
+  document.getElementById('cf-note').textContent =
+    `Guardian's gain share model generates revenue only when verified savings are delivered — zero financial risk for CHM. ` +
+    `At ${Math.round(p.gshr * 100)}% of combined FWAE + self-pay savings, break-even is projected at Month ${s.beMonth}. ` +
+    `$15M provides ${runway} months of pure OpEx runway. ` +
+    `Cumulative cash: Yr1 end ${fmt$(cumulative[11])} | Yr2 end ${fmt$(cumulative[23])} | Yr3 end ${fmt$(cumulative[35])}.`;
+}
+
+function renderAll() {
+  const p = getP();
+  const s = calcSummary(p);
+  renderModel(p, s);
+  const cfTab = document.getElementById('tab-cf');
+  if (cfTab && !cfTab.classList.contains('hidden')) { renderBE(p, s); renderCF(p, s); }
+}
+
+['seed', 'growth', 'spend', 'fwae', 'spdr', 'gshr', 'opex'].forEach(id => {
+  document.getElementById(id).addEventListener('input', () => {
+    const v = parseFloat(document.getElementById(id).value);
+    if (id === 'seed') document.getElementById('seed-v').textContent = Math.round(v).toLocaleString();
+    else if (id === 'growth') document.getElementById('growth-v').textContent = v + '%';
+    else if (id === 'spend') document.getElementById('spend-v').textContent = '$' + Math.round(v);
+    else if (id === 'fwae') document.getElementById('fwae-v').textContent = v + '%';
+    else if (id === 'spdr') document.getElementById('spdr-v').textContent = v + '%';
+    else if (id === 'gshr') document.getElementById('gshr-v').textContent = v + '%';
+    else if (id === 'opex') document.getElementById('opex-v').textContent = '$' + Math.round(v) + 'K';
+    renderAll();
+  });
+});
+
+function showTab(name, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  ['model', 'phases', 'use', 'cf'].forEach(t => {
+    const tab = document.getElementById('tab-' + t);
+    if (tab) tab.classList.toggle('hidden', t !== name);
+  });
+  if (name === 'cf') { const p = getP(); const s = calcSummary(p); renderBE(p, s); renderCF(p, s); }
+}
+
+renderAll();
+</script>
+</body>
+</html>
